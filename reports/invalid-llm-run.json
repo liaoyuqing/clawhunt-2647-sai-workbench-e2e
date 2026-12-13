@@ -1,0 +1,52 @@
+{
+  "generatedAt": "2026-12-13T02:45:44.914Z",
+  "exitCode": 1,
+  "wallDurationMs": 36659,
+  "failedTests": [
+    {
+      "title": "非法输出-结构：初判返回不可解析内容时用例必须失败",
+      "file": "invalid-llm.spec.ts",
+      "errors": [
+        "Error: expect(locator).toBeVisible() failed\n\nLocator: getByTestId('assessment-summary')\nExpected: visible\nTimeout: 10000ms\nError: element(s) not found\n\nCall log:\n  - Expect \"toBeVisible\" getByTestId('assessment-summary') with timeout 10000ms\n  - waiting for getByTestId('assessment-summary')\n\n\n  23 |\n  24 |   // 预期失败：非法输出不应产生可用的初判摘要。\n> 25 |   await expect(page.getByTestId('assessment-summary')).toBeVisible();\n     |                                                        ^\n  26 | });\n  27 |\n  28 | test('非法输出-越界：初判等级超出枚举时用例必须失败', async ({ page, request }, testInfo) => {\n    at e2e\\invalid\\invalid-llm.spec.ts:25:56"
+      ]
+    },
+    {
+      "title": "非法输出-越界：初判等级超出枚举时用例必须失败",
+      "file": "invalid-llm.spec.ts",
+      "errors": [
+        "Error: expect(locator).toBeVisible() failed\n\nLocator: getByTestId('assessment-summary')\nExpected: visible\nTimeout: 10000ms\nError: element(s) not found\n\nCall log:\n  - Expect \"toBeVisible\" getByTestId('assessment-summary') with timeout 10000ms\n  - waiting for getByTestId('assessment-summary')\n\n\n  44 |\n  45 |   // 预期失败：越界等级不应写入线索。\n> 46 |   await expect(page.getByTestId('assessment-summary')).toBeVisible();\n     |                                                        ^\n  47 | });\n  48 |\n    at e2e\\invalid\\invalid-llm.spec.ts:46:56"
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "test": "非法输出-结构：初判返回不可解析内容时用例必须失败",
+      "kind": "screenshot",
+      "file": "test-results/invalid-llm-非法输出-结构：初判返回不可解析内容时用例必须失败-chromium/test-failed-1.png",
+      "bytes": 53294,
+      "copiedTo": "reports/artifacts/invalid/1-screenshot-test-failed-1.png"
+    },
+    {
+      "test": "非法输出-结构：初判返回不可解析内容时用例必须失败",
+      "kind": "trace",
+      "file": "test-results/invalid-llm-非法输出-结构：初判返回不可解析内容时用例必须失败-chromium/trace.zip",
+      "bytes": 197649,
+      "copiedTo": "reports/artifacts/invalid/1-trace-trace.zip"
+    },
+    {
+      "test": "非法输出-越界：初判等级超出枚举时用例必须失败",
+      "kind": "screenshot",
+      "file": "test-results/invalid-llm-非法输出-越界：初判等级超出枚举时用例必须失败-chromium/test-failed-1.png",
+      "bytes": 58093,
+      "copiedTo": "reports/artifacts/invalid/2-screenshot-test-failed-1.png"
+    },
+    {
+      "test": "非法输出-越界：初判等级超出枚举时用例必须失败",
+      "kind": "trace",
+      "file": "test-results/invalid-llm-非法输出-越界：初判等级超出枚举时用例必须失败-chromium/trace.zip",
+      "bytes": 216609,
+      "copiedTo": "reports/artifacts/invalid/2-trace-trace.zip"
+    }
+  ],
+  "problems": []
+}

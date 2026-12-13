@@ -1,0 +1,32 @@
+# 机器可读证据表：AC | 状态项 | 期望值 | 实测值 | 证据文件
+AC1 | 六条主路径 CI 无头全量 | 全部通过且退出码 0 | 7/7 passed（14.0s），墙钟 15.6s，退出码 0 | reports/last-run.json; reports/run-report.md
+AC1 | 路径 01 正面链路（初判→调级→确认写回） | 分档与 dims 写回、审计记录原因 | 通过，审计 changes 为 dims.budget 旧值→A，note 含原因 | e2e/specs/path-01-lead-intake.spec.ts; reports/playwright-results.json
+AC1 | 路径 01 负面（另一业务员调级与查看） | 403 E_FORBIDDEN | 实测 403 且错误码 E_FORBIDDEN | e2e/specs/path-01-lead-intake.spec.ts
+AC1 | 路径 02 正面（生成→勾选 3 字段→采纳） | applied 三字段且企业字段更新 | employees=120 人、industry=智能装备制造、funding_stage=B 轮 | e2e/specs/path-02-enrich.spec.ts
+AC1 | 路径 02 负面（只勾 2 个字段） | 400 E_FIELDS_COUNT 且状态不变 | 实测 400 E_FIELDS_COUNT，applied_values 未变 | e2e/specs/path-02-enrich.spec.ts
+AC1 | 路径 03 正面（疑似重复→标记不是重复） | 徽标消失、状态 cleared | 通过，duplicate.flag=cleared 且徽标 count=0 | e2e/specs/path-03-duplicate.spec.ts
+AC1 | 路径 03 负面（重复清除） | 409 E_DUPLICATE_NOT_SUSPECTED | 实测 409 E_DUPLICATE_NOT_SUSPECTED | e2e/specs/path-03-duplicate.spec.ts
+AC1 | 路径 04 正面（主管审批分配） | 状态 approved、负责人变更 | owner 由 sales_a 变为 sales_b，audit changes 正确 | e2e/specs/path-04-review.spec.ts
+AC1 | 路径 04 负面（业务员看不到复核策略） | 无复核页签且接口 403 | tab 数 0，policy 与 approve 均 403 | e2e/specs/path-04-review.spec.ts
+AC1 | 路径 05 正面（同意→上传→转写→纪要→写回→撤销） | 写回生效且撤销恢复旧值并软删 | next_action 由 null→新值→null，v1 deleted 且 deleted_at 非空 | e2e/specs/path-05-recording.spec.ts
+AC1 | 路径 05 负面（未同意上传、二次撤销） | 409 E_CONSENT_REQUIRED、409 E_NOTHING_TO_UNDO | 实测两个 409 与错误码一致 | e2e/specs/path-05-recording.spec.ts
+AC1 | 路径 06 正面（报价双人审批→导出→方案书→重写→双审→导出） | 两处 approved 且 PDF 可下载 | 两处 roles 均为 supervisor+finance，两份 PDF 以 %PDF- 开头 | e2e/specs/path-06-quote-proposal.spec.ts; reports/artifacts/quote.pdf; reports/artifacts/proposal.pdf
+AC1 | 路径 06 负面（未批导出、未核实提交、同账号二次审批、未批生成方案书） | 409 E_APPROVAL_REQUIRED / E_ASSUMPTIONS_UNVERIFIED / E_DUAL_CONTROL_SAME_USER / 409 E_QUOTE_NOT_APPROVED | 四类错误码均实测出现且操作被拒 | e2e/specs/path-06-quote-proposal.spec.ts
+AC1 | 写回/审批/撤销后回查 | API 回查状态已变 | 每步均以 GET 回查并断言，见各 spec 的 request.get | e2e/specs/path-05-recording.spec.ts; e2e/specs/path-06-quote-proposal.spec.ts
+AC1 | 双人审批两个不同账号分别登录 | 同一账号第二次被拒，另一账号可完成 | 主管后仍 pending，同账号 409；财务登录后 approved | e2e/specs/path-06-quote-proposal.spec.ts
+AC1 | CI 拦截出站请求 | blockedHosts 与 external 均为空 | 两处均实测 []，服务端 attempts 全部 blocked=false | e2e/specs/outbound-and-roles.spec.ts; e2e/fixtures/test-base.ts
+AC2 | 单次运行总时长 | ≤900s | 15.6s（含构建与启动） | reports/last-run.json
+AC2 | 报告给出最慢三条 | 三条并附文件名 | 3593ms / 2015ms / 1848ms | reports/run-report.md; reports/last-run.txt
+AC2 | 禁用固定等待 | 0 处 waitForTimeout/sleep | lint 退出码 0，扫描 e2e 与前端源码 0 处 | scripts/lint-waits.mjs; reports/run-report.md
+AC2 | 数据隔离可并行 | 多 worker 全绿且无串号 | 3 workers，7/7 通过，后缀含 worker/parallel 标识 | reports/last-run.json; e2e/fixtures/seed.ts
+AC3 | FakeLLM 结构非法时用例失败 | 用例失败并留下截图与 trace | 失败，截图 53294B，trace 197649B | reports/invalid-llm-run.json; reports/artifacts/invalid/1-screenshot-test-failed-1.png; reports/artifacts/invalid/1-trace-trace.zip
+AC3 | FakeLLM 内容越界时用例失败 | 用例失败并留下截图与 trace | 失败，截图 58093B，trace 216609B | reports/invalid-llm-run.json; reports/artifacts/invalid/2-screenshot-test-failed-1.png; reports/artifacts/invalid/2-trace-trace.zip
+AC3 | 产物真实存在且非空 | 四个文件字节数均大于 0 | 53294 / 197649 / 58093 / 216609 字节 | reports/invalid-llm-run.json
+
+# 提案补充验收（投标文件列 AC4 / AC5；需求原文验收标准为上述 AC1-AC3）
+AC4 | 虚构数据脚本生成并含唯一后缀 | 3 企业 / 2 业务员 / 1 主管 / 1 财务，后缀每次唯一 | seed 返回 enterprises=3、users=4（sales=2），后缀含 worker/parallel 与时间随机串 | e2e/fixtures/seed.ts; e2e/specs/outbound-and-roles.spec.ts
+AC4 | 角色权限各自验证一次 | 四类账号行为不同且越权被拒 | 业务员仅见本人线索、主管部门全部、财务可审批但复核 403、业务员无复核页签 | e2e/specs/outbound-and-roles.spec.ts; e2e/specs/path-04-review.spec.ts
+AC4 | CI 层拦截出站并断言零真实域名访问 | blockedHosts=[] 且服务端 external=[] | 两处均为 []，服务端尝试记录全部为回环放行 | e2e/fixtures/test-base.ts; e2e/specs/outbound-and-roles.spec.ts
+AC5 | 写回、审批、撤销后回查接口 | 状态确已变化 | 每步以 GET /api/leads/:id、/api/quotes/:id、/api/proposals/:id 回查并断言 | e2e/specs/path-05-recording.spec.ts; e2e/specs/path-06-quote-proposal.spec.ts
+AC5 | 撤销后恢复旧值且新建对象软删 | 字段回旧值，版本 deleted 且 deleted_at 非空 | next_action 恢复 null，v1 status=deleted，deleted_at 非空 | e2e/specs/path-05-recording.spec.ts
+AC5 | 双人审批两人分别登录 | 两个不同账号各审批一次 | 主管登录审批后仍 pending，财务登录后 approved，roles=[supervisor,finance] | e2e/specs/path-06-quote-proposal.spec.ts

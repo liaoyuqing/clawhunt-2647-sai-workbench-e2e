@@ -1,0 +1,71 @@
+{
+  "generatedAt": "2026-12-13T04:18:38.753Z",
+  "exitCode": 0,
+  "wallDurationMs": 15645,
+  "wallDurationSec": 15.6,
+  "total": 7,
+  "passed": 7,
+  "failed": 0,
+  "workers": 3,
+  "slowest": [
+    {
+      "title": "路径 06 报价与方案书双人审批及导出",
+      "file": "path-06-quote-proposal.spec.ts",
+      "durationMs": 3593
+    },
+    {
+      "title": "路径 02 企业信息补全与三字段采纳",
+      "file": "path-02-enrich.spec.ts",
+      "durationMs": 2015
+    },
+    {
+      "title": "路径 05 录音转写纪要与写回撤销",
+      "file": "path-05-recording.spec.ts",
+      "durationMs": 1848
+    }
+  ],
+  "specs": [
+    {
+      "file": "outbound-and-roles.spec.ts",
+      "title": "出站请求零放行且角色数据范围正确",
+      "status": "passed",
+      "durationMs": 1669
+    },
+    {
+      "file": "path-01-lead-intake.spec.ts",
+      "title": "路径 01 线索初判与人工调级写回",
+      "status": "passed",
+      "durationMs": 1812
+    },
+    {
+      "file": "path-02-enrich.spec.ts",
+      "title": "路径 02 企业信息补全与三字段采纳",
+      "status": "passed",
+      "durationMs": 2015
+    },
+    {
+      "file": "path-03-duplicate.spec.ts",
+      "title": "路径 03 疑似重复标记与人工清除",
+      "status": "passed",
+      "durationMs": 1232
+    },
+    {
+      "file": "path-04-review.spec.ts",
+      "title": "路径 04 主管复核分配建议并变更负责人",
+      "status": "passed",
+      "durationMs": 1273
+    },
+    {
+      "file": "path-05-recording.spec.ts",
+      "title": "路径 05 录音转写纪要与写回撤销",
+      "status": "passed",
+      "durationMs": 1848
+    },
+    {
+      "file": "path-06-quote-proposal.spec.ts",
+      "title": "路径 06 报价与方案书双人审批及导出",
+      "status": "passed",
+      "durationMs": 3593
+    }
+  ]
+}

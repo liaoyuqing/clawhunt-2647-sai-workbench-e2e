@@ -1,0 +1,26 @@
+# dependency and build output
+node_modules/
+.venv/
+dist/
+.cache/
+.tmp/
+.tmp-pw/
+app/data/
+# Playwright transient output (curated copies live under reports/)
+test-results/
+playwright-report/
+# internal working files that must never be published
+REQUIREMENT.md
+session-id.txt
+REVIEW.md
+REVIEW-ROUND-*.md
+assets*.json
+HANDOFF.md
+BLOCKER.md
+*.log
+!reports/*.log
+!docs/checks/*.log
+.env
+.env.*
+*.pem
+*.key
